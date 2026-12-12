@@ -1,0 +1,437 @@
+/*
+.outer-container{
+    width:100%;
+    overflow:hidden;
+}
+
+.inner-container-left{
+    display:flex;
+    width:max-content;
+    animation: scroll-left 100s linear infinite;
+    padding:5px;
+}
+
+
+@keyframes scroll-left{
+    0%{
+        transform:translateX(0);
+    }
+    100%{
+        transform:translateX(-50%);
+    }
+}
+
+.inner-container-right{
+    display:flex;
+    width:max-content;
+    animation: scroll-right 100s linear infinite;
+    padding:5px;
+}
+
+@keyframes scroll-right{
+    0%{
+        transform:translateX(-50%);
+    }
+    100%{
+        transform:translateX(0);
+    }
+}
+
+.outer-container img{
+    width:300px;
+    padding:10px;
+}
+
+@media(prefers-reduced-motion: reduce){
+    .inner-container-left, .inner-container-right{
+        animation:0;
+        width:100%;
+        flex-wrap:wrap;
+        justify-content: center;
+    }
+}
+
+
+/*
+
+.outer-container{
+    position:relative;
+    width:100%;
+    padding:50px 0;
+    overflow:hidden;
+}
+
+.inner-container-left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    animation: transform 0.6s ease-in-out;
+}
+    */
+    .outer-container img{
+        width:15%;
+    }
+
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size:20px;
+        line-height: 1.2;
+        background-image: url('../images/southeast_championship.jpg');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position:center;
+         display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    main{
+        flex:1;
+    }
+
+    
+    h1{
+        font-size: 48px;
+        padding:20px 25px;
+        margin:10px;
+        border-radius: 10px;
+        text-align:center;
+        color:darkblue;
+        background-color:rgba(255, 255, 255, 0.85);
+    }
+
+    h2{
+        font-size:32px;
+        padding:15px 20px;
+    }
+
+    h3{
+        font-size:20px;
+        padding:15px 20px;
+    }
+
+    h4{
+        font-size:18px;
+        padding:15px 20px;
+    }
+
+    p{
+        font-size:16px;
+        padding:20px;
+    }
+
+    ol, ul{
+        font-size:16px;
+        padding:15px 40px;
+    }
+
+    .skip{
+        position:absolute;
+        top: -100px;
+        height:30px;
+        background-color: #4973e52b;
+        font-weight: bold;
+        margin:10px;
+        padding:2px;
+    }
+
+    .skip:focus{
+        top:40px;
+    }
+
+    nav{
+        padding:5px;
+        background-color:rgb(135, 180, 243);
+    }
+
+    nav li{
+        font-family:Arial, Helvetica, sans-serif;
+        font-size:20px;
+        display:inline;
+        padding:0 10px;
+        font-weight:bold;
+        margin:auto;
+    }
+
+    a{
+        color:darkblue;
+    }
+
+    a:hover, a:focus{
+        font-weight: bolder;
+        color:white;
+    }
+
+    nav li a{
+        text-decoration: none;
+    }
+
+    
+    nav li.active a{
+        color:darkmagenta;
+    }
+
+
+    body img{
+        width:80%;
+        margin:10px 10%;
+    }
+
+    details{
+        background-color: rgb(204, 193, 243);
+        padding:10px;
+        margin:20px 0;
+        border:dashed cornflowerblue 5px;
+        border-radius: 10px;
+    }
+
+    .about img{
+        border-radius: 10px;
+    }
+
+    .about div{
+        color:darkblue;
+        background-color: rgba(255, 255, 255, 0.85);
+        margin:20px;
+        border-radius:10px;
+        display:flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    p.strong{
+        text-align: center;
+        background-color:rgba(255, 255, 255, 0.85);
+        margin: 10px;
+        border-radius: 10px;
+        color:darkblue;
+    }
+    
+    .gallery-container {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: 40px auto;
+        display: flex;
+        align-items: center;
+    }
+
+    .gallery-window {
+        width: 100%;
+        overflow: hidden;
+        padding: 40px 0;
+    }
+
+    .gallery-track {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .gallery-img, .gallery-img2 {
+        margin:10px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex-shrink: 0;
+        opacity: 0.5;
+        transform: scale(0.85);
+        transition: all 0.5s ease-in-out;
+    }
+
+    .gallery-img {
+        width: 300px;
+        height: 240px;
+    }
+
+    .gallery-img2{
+        width:240px;
+        height:300px;
+    }
+
+
+    .gallery-img.center, .gallery-img2.center {
+        opacity: 1;
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        z-index: 2;
+    }
+
+    .btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: darkblue;
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 5;
+        transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .btn:hover, .btn:focus-visible{
+        background-color: cornflowerblue;
+    }
+
+    .previous { left: 10px; }
+    .next { right: 10px; }
+
+    .grid{
+        display:grid;
+    }
+
+    @media (min-width:800px){
+        nav{
+            padding:15px;
+        }
+
+        nav li{
+            font-size:24px;
+            padding:10px 30px;
+        }
+
+        .grid{
+            grid-template-columns: repeat(6, 1fr);
+            align-items: start;
+            gap:10px;
+        }
+
+
+        .journey details:nth-child(3n+1){
+            grid-column: 1/-1;
+        }
+
+        .journey details:nth-child(3n), .journey details:nth-child(3n+2){
+            grid-column: span 3;
+        }
+
+        .journey details:first-child section{
+            display:flex;
+        }
+
+        .journey details:first-child img{
+            width:20%;
+            height:auto;
+        }
+
+
+        .journey details{
+            margin:20px 5px;
+            min-height:200px;
+        }
+
+        .journey details[open]{
+            min-height:auto;
+        }
+
+        .resources > p{
+            grid-column:1/-1;
+            text-align:center;
+        }
+
+        .resources details{
+            grid-column: span 2;
+            min-height:300px;
+        }
+
+        .resources details[open]{
+            min-height:auto;
+        }
+
+
+        .sjtu > h3{
+            grid-column:1/-1;
+        }
+
+        .sjtu section{
+            grid-column: span 2;
+        }
+
+        .sjtu section:nth-child(5), .sjtu section:nth-child(6){
+            grid-column:span 3;
+        }
+
+        .about{
+            display:flex;
+        }
+
+        .about img{
+            width:20%;
+            margin:20px;
+        }
+
+
+
+
+    }
+
+    details summary {
+        list-style: none; 
+    }
+
+    details summary::-webkit-details-marker{
+        display:none;
+    }
+
+    details summary::before {
+        content: "▶";
+        font-size: 1.5rem;
+        color: darkblue;
+        margin-left:15px;
+        transition: transform 0.3s ease;
+        display:inline-block;
+    }
+
+    details[open] summary::before {
+        transform: rotate(90deg); 
+    }
+
+    .remind{
+        display:block;
+        background-color: rgba(255, 255, 255, 0.85);
+        margin: 10px;
+        border-radius: 10px;
+
+    }
+
+    footer{
+        background-color: darkblue;
+        color:white;
+        font-size:20px;
+        padding-top:20px;
+        padding-bottom: 20px;
+        text-align: center;
+    }
+
+
+    footer p{
+        font-size:20px;
+        padding:5px 20px;
+    }
+
+    footer a{
+        color:white;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .gallery-track,
+        .gallery-img,
+        details summary::before,
+        .btn {
+            transition: none;
+            animation: none;
+        }
+
+        .gallery-img.center {
+            transform: none; 
+        }
+    }
+
+
+
